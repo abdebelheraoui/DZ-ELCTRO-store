@@ -3,6 +3,14 @@
 // ==========================================
 
 const mongoose = require('mongoose');
+const dns = require('dns');
+
+// Use reliable public DNS to prevent querySrv ECONNREFUSED on restricted networks
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  // fallback to system DNS if setting fails
+}
 
 // Connect to MongoDB using the URI from .env
 // Why async/await: connecting is asynchronous, we need to wait for it

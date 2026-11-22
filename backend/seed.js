@@ -5,8 +5,16 @@
 
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const dns = require('dns');
 const Product = require('./models/Product');
 const User = require('./models/User');
+
+// Use reliable public DNS to prevent querySrv ECONNREFUSED on restricted networks
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  // fallback to system DNS if setting fails
+}
 
 // Load env vars
 dotenv.config();
