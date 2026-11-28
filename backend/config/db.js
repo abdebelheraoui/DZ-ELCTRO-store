@@ -20,7 +20,8 @@ const connectDB = async () => {
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
     console.error('MongoDB connection error:', error.message);
-    process.exit(1); // Stop the server if DB fails
+    // In production, keep server alive so healthcheck passes and retry in 5s
+    setTimeout(connectDB, 5000);
   }
 };
 

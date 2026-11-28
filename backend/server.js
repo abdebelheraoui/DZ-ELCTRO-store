@@ -42,9 +42,10 @@ app.use('/api/auth', require('./routes/authRoutes'));
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB first, then start listening
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+// Start listening immediately so cloud healthchecks succeed
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
+
+// Connect to MongoDB
+connectDB();
