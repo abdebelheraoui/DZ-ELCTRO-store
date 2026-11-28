@@ -7,7 +7,7 @@ import axios from 'axios';
 // Create an axios instance with the backend URL from env vars
 // Why: centralizes the base URL and auth header so every request uses them
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://backend-production-0e2df2d7.up.railway.app/api',
 });
 
 // --- REQUEST INTERCEPTOR ---
