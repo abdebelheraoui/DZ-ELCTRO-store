@@ -18,10 +18,10 @@ const app = express();
 // Parse incoming JSON request bodies
 app.use(express.json());
 
-// CORS: allow the React frontend (CLIENT_URL) to call this API
-// Why: browsers block requests from a different origin by default
+// CORS: allow the React frontend (CLIENT_URL) or any client to call this API
+const allowedOrigin = process.env.CLIENT_URL || '*';
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: allowedOrigin === '*' ? true : [allowedOrigin, 'http://localhost:5173'],
   credentials: true,
 }));
 
