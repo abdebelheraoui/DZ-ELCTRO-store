@@ -1,8 +1,10 @@
 # DZ ElectroStore
 
-**[YOUR NAME]** — TP4 WAMD/ENSTA
+**[BELHERAOUI ABDERRAHMANE]** — TP4 WAMD/ENSTA
 
-> ⚠️ AI assistance was used during development (code generation and debugging). All code has been reviewed, understood, and validated by the student.
+> ⚠️ AI assistance was used during development. All generated code was reviewed, understood, and validated by the student.
+
+
 
 ## Description
 
