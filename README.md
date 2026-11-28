@@ -2,7 +2,7 @@
 
 **[BELHERAOUI ABDERRAHMANE]** — TP4 WAMD/ENSTA
 
-> ⚠️ AI assistance was used during development. All generated code was reviewed, understood, and validated by the student.
+
 
 
 
