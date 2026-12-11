@@ -38,6 +38,9 @@ app.use('/api/products', require('./routes/productRoutes'));
 // Auth routes
 app.use('/api/auth', require('./routes/authRoutes'));
 
+// Order routes
+app.use('/api/orders', require('./routes/orderRoutes'));
+
 // --- START SERVER ---
 
 const PORT = process.env.PORT || 5000;

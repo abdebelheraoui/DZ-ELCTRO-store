@@ -37,6 +37,23 @@ const protect = async (req, res, next) => {
   }
 };
 
+// --- optionalProtect ---
+// Attaches req.user when a valid Bearer token is sent, without blocking guests
+const optionalProtect = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.split(' ')[1];
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const user = await User.findById(decoded.id).select('-password');
+      if (user) req.user = user;
+    }
+  } catch (error) {
+    // Proceed as guest if token is invalid/missing
+  }
+  next();
+};
+
 // --- adminOnly ---
 // Why: some routes (like deleting a product) are only for admins.
 // This runs AFTER protect, so req.user is already set.
@@ -48,4 +65,4 @@ const adminOnly = (req, res, next) => {
   }
 };
 
-module.exports = { protect, adminOnly };
+module.exports = { protect, optionalProtect, adminOnly };
