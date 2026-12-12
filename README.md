@@ -65,6 +65,36 @@ The project evolved across several practical labs into a unified monorepo contai
 
 ---
 
+## Main Features
+
+### Web Storefront
+- Product catalog with live search, category filters, and sorting by price or rating.
+- Redux-powered shopping cart and favorites (wishlist) list.
+- JWT-based registration and login with persistent sessions.
+- Inline admin product management (add, edit, delete) for administrator accounts.
+
+### Mobile Application
+- Native Android/iOS storefront with a 2-column product grid, debounced search, category chips, and sort chips.
+- Product details screen with fresh data from the API, stock badge, discount percentage, and quantity selector.
+- Cart with a live item badge, plus a favorites list, both persisted with AsyncStorage.
+- Sign In / Create Account with client-side validation and a JWT session check (`/api/auth/me`).
+- Pull-to-refresh, loading indicators, and an offline/API error screen with a **Try Again** button.
+- Admin tools: add, edit, and delete products directly from the app.
+
+### Ordering & Admin Dashboard
+- Customers place orders from the cart by entering their name and phone number.
+- Order totals (`subtotal`, `shipping`, `tax`, `total`) are recalculated on the server from MongoDB prices, so they cannot be altered by the client.
+- Mobile Admin Dashboard (admin-only **Orders** tab) with summary cards for total orders, pending orders, and revenue.
+- Status filters (`All`, `Pending`, `Confirmed`, `Delivered`, `Cancelled`), a tappable phone number that opens the dialer, and actions to confirm, deliver, cancel, or delete orders.
+
+### Backend & Security
+- RESTful Express API with MongoDB Atlas and Mongoose schema validation.
+- Password hashing with `bcryptjs` and stateless authentication with JSON Web Tokens.
+- Role-based access control (`user` vs. `admin`) protecting product and order management routes.
+- One shared backend, API, and database powering both the web and mobile clients.
+
+---
+
 ## Database Models
 
 The MongoDB database `dz_electrostore` contains three collections: `users`, `products`, and `orders`.
