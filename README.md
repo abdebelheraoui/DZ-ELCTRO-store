@@ -15,6 +15,8 @@
   [https://backend-production-0e2df2d7.up.railway.app](https://backend-production-0e2df2d7.up.railway.app)
 - **API Health Check Endpoint:**  
   [https://backend-production-0e2df2d7.up.railway.app/api/health](https://backend-production-0e2df2d7.up.railway.app/api/health)
+- **Android APK Download (Expo EAS Build):**  
+  [https://expo.dev/accounts/abdebelheraoui/projects/dz-electrostore/builds/568f5f40-92d7-4782-ac81-3429544556f7](https://expo.dev/accounts/abdebelheraoui/projects/dz-electrostore/builds/568f5f40-92d7-4782-ac81-3429544556f7)
 - **GitHub Repository:**  
   [https://github.com/abdebelheraoui/DZ-ELCTRO-store](https://github.com/abdebelheraoui/DZ-ELCTRO-store)
 - **Cloud Database:**  
@@ -232,17 +234,9 @@ Use these credentials to unlock Admin product management (Web & Mobile) and the 
    - **Admin Dashboard:** Open **Login**, sign in as `admin@dzelectro.com` / `Admin123!`, and open the **Orders** tab to see your newly placed order and change its status.
    - **Error Handling:** Enable Airplane Mode on your phone and pull down to refresh on **Shop** to verify that network error alerts and the **Try Again** button appear and recover cleanly.
 
-### Option C: Build the Android APK File
-Because the project uses Expo managed workflow and `mobile/eas.json` is pre-configured with a `preview` APK profile, you can generate an installable `.apk` file in the cloud with zero Android Studio setup:
-
-```bash
-cd mobile
-npm install -g eas-cli   # or use: npx eas-cli
-eas login
-eas build --platform android --profile preview
-```
-
-When the build finishes, Expo provides a direct download link and QR code for the `.apk` file that can be installed directly on any Android phone.
+### Option C: Download the Android APK
+Install the app directly on any Android phone by downloading the `.apk` file from the Expo EAS build page:  
+[https://expo.dev/accounts/abdebelheraoui/projects/dz-electrostore/builds/568f5f40-92d7-4782-ac81-3429544556f7](https://expo.dev/accounts/abdebelheraoui/projects/dz-electrostore/builds/568f5f40-92d7-4782-ac81-3429544556f7)
 
 ---
 
